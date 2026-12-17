@@ -922,3 +922,31 @@ main > .callout { margin-bottom: 28px; }
 }
 .admin-pages { gap: 10px; }
 .page-total { text-align: center; line-height: 1.4; }
+
+/* 1.1.6 — responsive login form containment */
+#view-check > .panel, #admin-form {
+  width: 100%;
+  min-width: 0;
+}
+#view-check > .panel, #entry-choice, #entry-fields, #admin-form, #reset-dialog .dialog-body {
+  grid-template-columns: minmax(0, 1fr);
+}
+#entry-fields, #login-form, #entry-choice, #admin-form .field, #login-form .field, #reset-dialog .field {
+  min-width: 0;
+  max-width: 100%;
+}
+#login-form input, #login-form select, #admin-form input, #reset-dialog input {
+  box-sizing: border-box;
+  width: 100%;
+  min-width: 0;
+  max-width: 100%;
+}
+#login-form .btn, #entry-choice .btn, #admin-form .btn {
+  min-width: 0;
+  max-width: 100%;
+  white-space: normal;
+}
+#entry-description, #entry-hint, #login-error, #admin-error, #reset-error {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
