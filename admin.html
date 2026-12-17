@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#ffffff">
+  <title>관리자 · 애니윈 전시회</title>
+  <link rel="icon" href="images/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="css/style.css?v=113">
+</head>
+<body>
+  <a class="skip-link" href="#main">본문으로 이동</a>
+  <p class="test-banner" role="note">ANIWIN ART EXHIBITION · 2026 겨울 전시</p>
+  <header class="site-header">
+    <div class="wrap header-inner">
+      <a class="brand" href="index.html">
+        <svg class="ornament" viewBox="0 0 24 24" aria-hidden="true">
+          <g fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round">
+            <path d="M12 3v18M4.8 7.2l14.4 9.6M19.2 7.2L4.8 16.8"/>
+          </g>
+        </svg>
+        <span class="berry" aria-hidden="true"></span>
+        애니윈 전시회
+      </a>
+      <nav class="header-nav" aria-label="주요 메뉴">
+        <a href="index.html">학생 화면</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main" class="wrap">
+    <aside class="callout"><p>실제 전시 행사입니다. 관리자 권한은 서버에서 확인하며 집계는 Supabase의 기록을 사용합니다.</p></aside>
+
+    <section id="admin-gate">
+      <p class="eyebrow">관리자 인증</p>
+      <h1>관리자 화면</h1>
+      <p>Supabase에서 생성한 관리자 코드를 입력해 주세요.</p>
+      <form id="admin-form" class="panel stack" novalidate>
+        <div class="field">
+          <label for="admin-code">관리자 코드</label>
+          <input id="admin-code" type="password" autocomplete="off" autocapitalize="off" spellcheck="false" maxlength="100">
+        </div>
+        <p id="admin-error" class="alert" role="alert" hidden></p>
+        <button id="admin-enter" class="btn btn-primary" type="submit">집계 화면 열기</button>
+      </form>
+    </section>
+
+    <section id="admin-app" hidden>
+      <p class="eyebrow">온라인 집계</p>
+      <h1>전시 투표 집계</h1>
+      <p>서버에 저장된 최신 투표 결과를 확인할 수 있습니다.</p>
+      <nav class="admin-jump admin-tabs" aria-label="관리자 구역">
+<button type="button" data-tab="summary" aria-pressed="true">결과 요약</button>
+<button type="button" data-tab="overall" aria-pressed="false">전체 순위</button>
+<button type="button" data-tab="people" aria-pressed="false">투표 관리</button>
+</nav>
+      <p id="admin-message" class="notice" hidden></p>
+      <div class="stack">
+        <button id="admin-refresh" class="btn btn-ghost" type="button">최신 기록 불러오기</button>
+        <button id="admin-exit" class="text-button" type="button">코드 입력 화면으로 돌아가기</button>
+      </div>
+
+      <section id="admin-summary" class="section-block">
+        <h2>요약</h2>
+        <div id="admin-stats" class="stats"></div>
+        <p class="hint">투표지 1장에는 각 반별 1표씩 총 3표가 들어 있습니다. 제출된 투표지 수와 작품에 배분된 총표 수는 다릅니다.</p>
+        <div id="summary-ranks" class="stack"></div>
+      </section>
+
+      <section id="admin-overall" class="section-block" hidden>
+        <h2>전체 순위</h2>
+        <p class="hint">0표인 작품은 수상 순위에 넣지 않아 순위 없음으로 표시합니다. 득표수가 같으면 같은 순위이고, 다음 순위는 건너뜁니다.</p>
+        <div id="rank-controls"></div><ul id="overall-list" class="rank-list"></ul><div id="rank-pages" class="admin-pages"></div>
+      </section>
+
+      
+
+      <section id="admin-people" class="section-block" hidden>
+        <h2>참여 현황</h2>
+        <p class="hint">학생이 어떤 작품을 골랐는지는 이 화면에 표시하지 않습니다.</p>
+        <div id="publish-box" class="stack"></div><div id="people-groups" class="people-groups" role="group" aria-label="참여자 구분"></div><div id="people-stats" class="stats people-stats"></div><div id="people-controls"></div><ul id="people-list" class="people-list"></ul><div id="people-pages" class="admin-pages"></div>
+      </section>
+
+      <section id="admin-reset" class="section-block stack" hidden>
+        <h2>투표 기록 초기화</h2>
+        <p>모든 투표 기록을 지우고 투표를 중지합니다. 등록 작품과 참여자 정보는 유지되며 결과는 비공개로 전환됩니다.</p>
+        <button id="reset-open" class="btn btn-danger" type="button">투표 기록 초기화</button>
+      </section>
+    </section>
+  </main>
+
+  <dialog id="reset-dialog" aria-labelledby="reset-title">
+    <div class="dialog-body">
+      <h2 id="reset-title">모든 투표 기록을 지울까요?</h2>
+      <p>모든 투표 기록이 삭제되며 복구할 수 없습니다. 투표가 중지되고 결과는 비공개로 전환됩니다. 등록 작품과 참여자 정보는 유지됩니다.
+      <label class="field" for="reset-code">초기화 전용 비밀번호
+        <input id="reset-code" type="password" autocomplete="off" maxlength="100">
+      </label>
+      <p id="reset-error" class="alert" role="alert" hidden></p></p>
+      <div class="dialog-actions">
+        <button id="reset-cancel" class="btn btn-ghost" type="button">돌아가기</button>
+        <button id="reset-confirm" class="btn btn-danger" type="button">기록 지우기</button>
+      </div>
+    </div>
+  </dialog>
+
+  <script src="js/helpers.js"></script>
+  
+  <script src="js/ranking.js"></script>
+  <script src="js/store.js?v=110"></script>
+  <script src="js/admin.js?v=113"></script>
+</body>
+</html>

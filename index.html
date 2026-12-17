@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="format-detection" content="telephone=no">
+  <meta name="theme-color" content="#ffffff">
+  <title>애니윈 전시회</title>
+  <link rel="icon" href="images/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="css/style.css?v=113">
+</head>
+<body>
+  <a class="skip-link" href="#main">본문으로 이동</a>
+  <p class="test-banner" role="note">ANIWIN ART EXHIBITION · 2026 겨울 전시</p>
+  <header class="site-header">
+    <div class="wrap header-inner">
+      <a class="brand" href="#home" id="brand-link">
+        <svg class="ornament" viewBox="0 0 24 24" aria-hidden="true">
+          <g fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round">
+            <path d="M12 3v18M4.8 7.2l14.4 9.6M19.2 7.2L4.8 16.8"/>
+          </g>
+        </svg>
+        <span class="berry" aria-hidden="true"></span>
+        애니윈 전시회
+      </a>
+      <nav class="header-nav" aria-label="주요 메뉴">
+        <a href="#results" id="nav-results">결과</a>
+        <a href="admin.html">관리자</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main" class="wrap">
+    <p id="view-loading" role="status">접속 상태를 확인하는 중…</p>
+    <section id="view-check" hidden>
+      <p class="eyebrow">애니윈 만화학원 12월 전시</p>
+      <h1 class="vote-title"><span>마음을 움직인 그림에</span> <span>투표해 주세요</span></h1>
+      <p class="lead">초등반, 중등반, 고등반에서 각각 1개씩 총 3개 작품을 선택해 주세요.</p>
+      <p class="fine">투표 기간: 12월 24일까지 (관리자 수동 마감)</p><p id="entry-status" class="callout" hidden></p><div class="panel stack">
+        <div id="entry-choice" class="stack"><h2>참여 유형을 선택해 주세요.</h2><button class="btn btn-primary" type="button" data-entry="artist">작품 참여 학생</button><button class="btn btn-ghost" type="button" data-entry="student">작품 미참여 재원생</button><button class="btn btn-ghost" type="button" data-entry="guest">외부 방문객</button></div><div id="entry-fields" hidden><h2 id="entry-title">학생 확인</h2>
+        <p id="entry-description">이름과 개인별 투표번호를 입력해 주세요.</p>
+        <form id="login-form" novalidate>
+          <div class="field">
+            <label for="student-name">이름</label>
+            <input id="student-name" name="student-name" type="text" autocomplete="off" maxlength="30" required>
+          </div>
+          <div class="field">
+            <label id="entry-code-label" for="vote-code">투표번호</label>
+            <input id="vote-code" name="vote-code" type="text" inputmode="numeric" autocomplete="off" autocapitalize="off" spellcheck="false" maxlength="30" required>
+          </div>
+          <div id="entry-grade-field" class="field" hidden><label for="entry-grade">소속 반</label><select id="entry-grade"><option value="">선택해 주세요</option><option>초등반</option><option>중등반</option><option>고등반</option></select></div><p id="entry-hint" class="hint">투표번호는 안내받은 그대로 입력해 주세요. 앞에 0이 있으면 0도 포함합니다.</p>
+          <p id="login-error" class="alert" role="alert" hidden></p>
+          <button id="login-button" class="btn btn-primary btn-block" type="submit">작품 보러 가기</button>
+        </form><button id="entry-back" class="text-button entry-back" type="button"><svg class="entry-back-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M19 12H5m7 7-7-7 7-7"/></svg><span>이전 화면</span></button></div>
+      </div>
+      <p id="route-error" class="alert" hidden></p><p><button id="check-results" class="text-button" type="button">결과 보기</button></p>
+    </section>
+
+    <section id="view-gallery" hidden>
+      <p id="student-hello" class="eyebrow"></p>
+      <h1 class="vote-title"><span>마음을 움직인 그림에</span> <span>투표해 주세요</span></h1>
+      <p class="lead">초등반, 중등반, 고등반에서 각각 1개씩 총 3개 작품을 선택해 주세요.</p>
+      <p class="fine">작품 이미지를 누르면 전체 그림을 크게 감상할 수 있어요.</p>
+      <p id="gallery-status" class="callout" hidden></p><p class="fine">투표 기간: 12월 24일까지</p><div class="toolbar">
+        <div id="grade-filters" class="chips" role="group" aria-label="반별 작품 필터"></div>
+        <div class="field">
+          <label for="search-input">작품 번호 또는 제목</label>
+          <input id="search-input" type="search" placeholder="번호 또는 제목 검색" maxlength="40" autocomplete="off">
+        </div>
+        <p id="result-count" class="count" aria-live="polite"></p>
+      </div>
+      <div id="artwork-grid" class="grid"></div>
+      <p><button id="leave-student" class="text-button" type="button">메인 화면으로 돌아가기</button></p>
+      <p class="hint">이 브라우저의 입장 상태만 바꿉니다. 이미 저장된 투표는 지워지지 않습니다.</p>
+
+      <div class="selection-bar">
+        <div class="selection-bar-inner">
+          <p id="limit-message" class="alert" role="alert" hidden></p>
+          <div>
+            <p id="selection-count" class="selection-count" aria-live="polite">선택한 작품 0/3</p>
+            <ul id="selection-list" class="selection-list"></ul>
+            <p id="selection-hint" class="hint"></p>
+          </div>
+          <button id="open-confirm" class="btn btn-primary btn-block" type="button" disabled>투표 제출</button>
+        </div>
+      </div>
+    </section>
+
+    <section id="view-done" hidden>
+      <p class="eyebrow">애니윈 전시회</p>
+      <h1 id="done-title">투표를 완료했습니다</h1>
+      <p id="done-copy"></p>
+      <p>소중한 투표를 남겨 주셔서 감사합니다. 투표 기록은 서버에 저장되었습니다.</p>
+      <p id="done-private" class="callout">결과는 아직 공개되지 않았습니다.</p>
+      <p><button id="done-results" class="btn btn-primary" type="button" hidden>결과 보기</button></p>
+      <p><button id="done-switch" class="text-button" type="button">메인 화면으로 돌아가기</button></p>
+    </section>
+
+    <section id="view-results" hidden>
+      <p class="eyebrow">애니윈 전시회</p>
+      <h1>전시 결과</h1>
+      <p id="results-status"></p>
+      <div id="results-overall"></div>
+      <div id="results-grades" class="stack"></div>
+      <p><button id="results-back" class="btn btn-ghost" type="button">돌아가기</button></p>
+    </section>
+  </main>
+
+  <dialog id="lightbox" aria-labelledby="lightbox-title">
+    <div class="dialog-body">
+      <div class="lightbox-top"><span>ARTWORK VIEW</span><button id="lightbox-close" class="icon-close" type="button" aria-label="작품 확대창 닫기" autofocus><span aria-hidden="true">×</span></button></div>
+      <div class="lightbox-stage">
+        <p id="lightbox-loading">이미지를 불러오는 중입니다.</p>
+        <p id="lightbox-error" class="alert" hidden></p>
+        <img id="lightbox-img" alt="" hidden>
+      </div>
+      <p id="lightbox-kicker" class="work-number"></p>
+      <h2 id="lightbox-title"></h2>
+      <p id="lightbox-meta" class="meta"></p>
+      <p id="lightbox-message" class="alert" role="alert" hidden></p>
+      <div class="dialog-actions">
+        <button id="lightbox-select" class="btn btn-primary" type="button">이 작품 선택</button>
+
+      </div>
+    </div>
+  </dialog>
+
+  <dialog id="confirm-dialog" aria-labelledby="confirm-title" aria-describedby="confirm-warning">
+    <div class="dialog-body">
+      <h2 id="confirm-title">선택한 작품 3개를 제출할까요?</h2>
+      <div id="confirm-works" class="stack"></div>
+      <p id="confirm-warning" class="callout">제출 후에는 변경할 수 없습니다.</p>
+      <p id="submit-error" class="alert" role="alert" hidden></p>
+      <div class="dialog-actions">
+        <button id="confirm-cancel" class="btn btn-ghost" type="button">다시 선택</button>
+        <button id="confirm-submit" class="btn btn-primary" type="button">이 내용으로 제출</button>
+      </div>
+    </div>
+  </dialog>
+
+  <noscript>
+    <p class="test-banner">이 화면은 자바스크립트가 켜져 있어야 동작합니다. ANIWIN ART EXHIBITION · 2026 겨울 전시</p>
+  </noscript>
+
+  <!-- 화면과 저장을 나누기 위해 스크립트 순서를 유지합니다. -->
+  <script src="js/helpers.js"></script>
+  
+  <script src="js/ranking.js"></script>
+  <script src="js/store.js?v=110"></script>
+  <script src="js/student.js?v=111"></script>
+  <script src="js/ui.js"></script>
+</body>
+</html>
