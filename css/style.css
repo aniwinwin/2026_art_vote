@@ -950,3 +950,37 @@ main > .callout { margin-bottom: 28px; }
   min-width: 0;
   overflow-wrap: anywhere;
 }
+
+/* 1.1.7 — mobile artwork filter containment */
+@media (max-width: 699px) {
+  .toolbar {
+    width: 100%;
+    min-width: 0;
+    grid-template-columns: minmax(0, 1fr);
+    padding: 16px;
+  }
+  .toolbar .chips {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 6px;
+    min-width: 0;
+  }
+  .toolbar .chip {
+    width: 100%;
+    min-width: 0;
+    padding: 0 2px;
+    font-size: 12px;
+    white-space: normal;
+    overflow-wrap: anywhere;
+  }
+  .toolbar .field {
+    width: 100%;
+    min-width: 0;
+    max-width: 100%;
+  }
+  .toolbar .field input {
+    width: 100%;
+    min-width: 0;
+    max-width: 100%;
+  }
+}
